@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Expense Tracker — Track Income & Expenses Locally</title>
+  <meta name="description" content="Manage your personal finance, track income, log expenses, and see instant category breakdowns with local browser storage persistence." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+
+  <div class="app">
+    <header class="app-header">
+      <div class="header-top">
+        <h1>💰 Expense Tracker</h1>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme">
+          <span class="icon">☀️</span>
+        </button>
+      </div>
+      <p class="subtitle">Track your income &amp; expenses, all saved locally in your browser</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary" aria-label="Financial Summary">
+      <div class="summary-card balance" id="balanceCard">
+        <span class="summary-label">Net Balance</span>
+        <span class="summary-value" id="balance">₹0.00</span>
+      </div>
+      <div class="summary-card income" id="incomeCard">
+        <span class="summary-label">Total Income</span>
+        <span class="summary-value" id="totalIncome">₹0.00</span>
+      </div>
+      <div class="summary-card expense" id="expenseCard">
+        <span class="summary-label">Total Expense</span>
+        <span class="summary-value" id="totalExpense">₹0.00</span>
+      </div>
+    </section>
+
+    <!-- Expense Breakdown (Dashboard) -->
+    <section class="breakdown-section hidden" id="breakdownSection">
+      <h2>Expense Breakdown by Category</h2>
+      <div id="breakdownList" class="breakdown-list">
+        <!-- Generated Dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Add / Edit Form -->
+    <section class="form-section">
+      <h2 id="formTitle">Add Transaction</h2>
+      <form id="transactionForm" novalidate>
+        <input type="hidden" id="transactionId" />
+
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="e.g. Grocery shopping" aria-describedby="titleError" required />
+            <span class="error-msg" id="titleError" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" placeholder="e.g. 500" step="0.01" aria-describedby="amountError" inputmode="decimal" required />
+            <span class="error-msg" id="amountError" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-row items-end">
+          <div class="form-group">
+            <label>Type</label>
+            <div class="segmented-control">
+              <input type="radio" id="typeExpense" name="type" value="expense" checked />
+              <label for="typeExpense" class="seg-label">Expense</label>
+
+              <input type="radio" id="typeIncome" name="type" value="income" />
+              <label for="typeIncome" class="seg-label">Income</label>
+
+              <span class="seg-glider" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <!-- Filled dynamically by JavaScript -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" aria-describedby="dateError" required />
+            <span class="error-msg" id="dateError" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Transaction</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters -->
+    <section class="filter-section" aria-label="Transaction Filters">
+      <div class="filter-group">
+        <label for="filterType">Filter Type:</label>
+        <select id="filterType">
+          <option value="all">All</option>
+          <option value="income">Income Only</option>
+          <option value="expense">Expense Only</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterCategory">Category:</label>
+        <select id="filterCategory">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="filter-group search-group">
+        <label for="searchInput">Search:</label>
+        <input type="text" id="searchInput" placeholder="Search by title..." />
+      </div>
+
+      <button id="clearAllBtn" class="btn btn-danger-outline">Clear All</button>
+    </section>
+
+    <!-- Transaction List -->
+    <section class="list-section">
+      <h2>Transactions</h2>
+      <div id="emptyState" class="empty-state">
+        <p>No transactions yet. Add your first one above! 📝</p>
+      </div>
+      <ul id="transactionList" class="transaction-list"></ul>
+    </section>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" aria-live="assertive"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
